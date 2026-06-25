@@ -1,21 +1,24 @@
 const express = require('express');
+const ffmpeg = require('fluent-ffmpeg');
+const ffmpegPath = require('ffmpeg-static');
+
+// ربط المونتاج بالحزمة الداخلية اللي حملناها
+ffmpeg.setFfmpegPath(ffmpegPath);
+
 const app = express();
 
-// علشان نقدر نستقبل داتا حجمها كبير (صور وصوت) من Make
 app.use(express.json({ limit: '100mb' }));
 
-// مسار لاختبار إن السيرفر شغال
 app.get('/', (req, res) => {
-    res.send('Snack Studio FFmpeg Server is UP and Running!');
+    res.send('Snack Studio Node-FFmpeg Server is UP and Running!');
 });
 
-// المسار اللي Make هيبعت عليه الداتا
 app.post('/generate', async (req, res) => {
     try {
         console.log('Received data from Make!');
         const { scenes, music } = req.body;
         
-        // (ده المكان اللي هنحط فيه كود FFmpeg التقيل بتاع دمج الفيديو والصور والنصوص)
+        // (هنا هينزل كود دمج الفيديو والصور بعد ما نتأكد إن الاتصال تم)
         
         res.json({ success: true, message: 'Ready to process video' });
     } catch (err) {
